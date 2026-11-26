@@ -25,7 +25,9 @@ export default function PostpartumScreen() {
       <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>MEU PUERPÉRIO</AppText><AppText variant="h1">Cuidado nesta fase</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Acompanhamento organizado para o seu momento.</AppText></View>
       <View style={styles.hero}><View style={styles.heroCopy}><AppText variant="caption" color={colors.brand.coral}>FASE ATUAL</AppText><AppText variant="h2">{data.days} dias pós-parto*</AppText><AppText variant="body" color={colors.textSecondary}>{data.phase}</AppText></View><Image source={data.avatar} accessibilityLabel="Mãe e bebê" resizeMode="cover" style={styles.image} /></View>
       <ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={3} largeTabletColumns={3}>
-        <FeatureCard title="Acompanhamento" icon="heart-outline" tone="mother" onPress={() => router.push('/health' as Href)} />
+        <FeatureCard title="Acompanhamento pós-parto" icon="heart-outline" tone="mother" onPress={() => router.push('/postpartum/records' as Href)} />
+        <FeatureCard title="Saúde Perineal" icon="body-outline" tone="mother" onPress={() => router.push('/perineal' as Href)} />
+        <FeatureCard title="Sinais de Alerta" icon="alert-circle-outline" tone="mother" onPress={() => router.push('/maternal-alerts' as Href)} />
         <FeatureCard title="Conteúdos" icon="book-outline" tone="neutral" onPress={() => router.push('/contents' as Href)} />
         <FeatureCard title="Exercícios" icon="fitness-outline" tone="baby" onPress={() => router.push('/exercises' as Href)} />
       </ResponsiveGrid>

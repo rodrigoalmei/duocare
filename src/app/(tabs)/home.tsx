@@ -29,7 +29,9 @@ const features: Feature[] = [
   { title: 'Amamentação', icon: 'nutrition-outline', tone: 'baby', route: '/breastfeeding' as Href },
   { title: 'Sono', icon: 'moon-outline', tone: 'info', route: '/health/sleep' as Href },
   { title: 'Exercícios', icon: 'fitness-outline', tone: 'neutral', route: '/exercises' as Href },
-  { title: 'Sinais de alerta', icon: 'alert-circle-outline', tone: 'mother', route: '/alerts' as Href },
+  { title: 'Acompanhamento pós-parto', icon: 'calendar-outline', tone: 'mother', route: '/postpartum/records' as Href },
+  { title: 'Saúde Perineal', icon: 'body-outline', tone: 'mother', route: '/perineal' as Href },
+  { title: 'Sinais de Alerta', icon: 'alert-circle-outline', tone: 'mother', route: '/maternal-alerts' as Href },
 ];
 
 export default function HomeScreen() {
@@ -60,7 +62,7 @@ export default function HomeScreen() {
         avatar={mother.avatar}
         avatarLabel="Abrir acompanhamento do bebê"
         actionIcon="notifications-outline"
-        actionLabel="Abrir alertas"
+        actionLabel="Abrir notificações"
         onActionPress={() => openRoute('/alerts' as Href)}
       />
 

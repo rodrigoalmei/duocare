@@ -8,14 +8,22 @@ import { AppText, BrandPill, PasswordField, PrimaryButton, ScreenContainer, Text
 import { colors } from '@/constants/colors';
 import { radius } from '@/constants/radius';
 import { spacing } from '@/constants/spacing';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function RegisterScreen() {
   const router = useRouter();
+  const { signIn } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [accepted, setAccepted] = useState(false);
+  const [formError, setFormError] = useState('');
+  const createAccount = async () => {
+    if (name.trim().length < 2 || password !== confirmation || password.length < 4) { setFormError('Confira nome, senha e confirmação.'); return; }
+    try { await signIn(email, password); router.replace('/(onboarding)/setup' as Href); }
+    catch (cause) { setFormError(cause instanceof Error ? cause.message : 'Não foi possível continuar.'); }
+  };
 
   return (
     <ScreenContainer scroll keyboard maxWidth={520} edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.content}>
@@ -47,7 +55,8 @@ export default function RegisterScreen() {
         </Pressable>
       </View>
       <View style={styles.actions}>
-        <PrimaryButton label="Criar conta" disabled={!accepted} onPress={() => router.replace('/(onboarding)/setup' as Href)} />
+        {formError ? <AppText variant="caption" color={colors.status.error}>{formError}</AppText> : null}
+        <PrimaryButton label="Criar conta" disabled={!accepted} onPress={() => void createAccount()} />
         <TextButton label="Já tenho uma conta" onPress={() => router.replace('/(auth)/login' as Href)} />
       </View>
     </ScreenContainer>

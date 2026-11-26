@@ -29,7 +29,7 @@ function AppShell() {
   const router = useRouter();
   const { isAuthenticated, restoring } = useAuth();
   const shouldGoToAuth = !restoring && !isAuthenticated && !publicPaths.has(pathname);
-  const shouldGoToApp = !restoring && isAuthenticated && ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email'].includes(pathname);
+  const shouldGoToApp = !restoring && isAuthenticated && ['/login', '/forgot-password', '/reset-password', '/verify-email'].includes(pathname);
 
   useEffect(() => {
     if (restoring) return;
@@ -53,7 +53,6 @@ function AppShell() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="postpartum" />
         <Stack.Screen name="devices" />
-        <Stack.Screen name="development" />
         <Stack.Screen name="exercises" />
         <Stack.Screen name="content" />
       </Stack>

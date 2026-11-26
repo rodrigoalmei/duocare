@@ -3,7 +3,7 @@ import type { ContentItem } from '@/types';
 export const contentMock: ContentItem[] = [
   {
     id: 'content-demo-01',
-    category: 'PARA VOCÊ · 5 MIN',
+    category: 'PUERPÉRIO',
     title: 'Cuidado e bem-estar no puerpério',
     duration: 'Conteúdo demonstrativo',
     image: require('@/assets/illustrations/mother-baby-hero.png'),

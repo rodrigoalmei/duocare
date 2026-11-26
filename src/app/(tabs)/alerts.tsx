@@ -26,14 +26,14 @@ export default function AlertsScreen() {
   };
 
   if (loading) return <LoadingState />;
-  if (error) return <ErrorState title="Não foi possível carregar os alertas" description={error} hint="Tente novamente." actionLabel="Tentar novamente" onAction={() => void refresh()} />;
-  if (alerts.length === 0) return <EmptyState title="Nenhum alerta no momento" description="Novos avisos aparecerão aqui quando estiverem disponíveis." hint="Atualize para verificar novamente." actionLabel="Atualizar" onAction={() => void refresh()} />;
+  if (error) return <ErrorState title="Não foi possível carregar as notificações" description={error} hint="Tente novamente." actionLabel="Tentar novamente" onAction={() => void refresh()} />;
+  if (alerts.length === 0) return <EmptyState title="Nenhuma notificação no momento" description="Novos avisos aparecerão aqui quando estiverem disponíveis." hint="Atualize para verificar novamente." actionLabel="Atualizar" onAction={() => void refresh()} />;
   return (
     <ScreenContainer scroll contentStyle={styles.screen}>
       <View style={styles.heading}>
         <AppText variant="caption" color={colors.brand.coral}>ATUALIZAÇÕES</AppText>
-        <AppText variant="h1">Alertas</AppText>
-        <AppText variant="body" color={colors.textSecondary}>Avisos organizados por categoria, origem e estado de leitura.</AppText>
+        <AppText variant="h1">Notificações</AppText>
+        <AppText variant="body" color={colors.textSecondary}>Avisos do aplicativo organizados por origem e estado de leitura.</AppText>
       </View>
       <StatusCard icon="notifications-outline" title={`${unreadCount} novos avisos`} description="Demonstração · sem classificação clínica" tone="warning" />
       <ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={2} largeTabletColumns={2}>

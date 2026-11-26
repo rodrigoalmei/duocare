@@ -19,12 +19,12 @@ export default function AlertDetailScreen() {
   const alert = alerts.find((item) => item.id === id);
 
   if (loading) return <LoadingState />;
-  if (error) return <ErrorState title="Não foi possível carregar o alerta" description={error} hint="Tente novamente." actionLabel="Tentar novamente" onAction={() => void refresh()} />;
-  if (!alert) return <EmptyState title="Alerta não encontrado" description="Este aviso não está mais disponível." hint="Volte à central de alertas." actionLabel="Atualizar" onAction={() => void refresh()} />;
+  if (error) return <ErrorState title="Não foi possível carregar a notificação" description={error} hint="Tente novamente." actionLabel="Tentar novamente" onAction={() => void refresh()} />;
+  if (!alert) return <EmptyState title="Notificação não encontrada" description="Este aviso não está mais disponível." hint="Volte às notificações." actionLabel="Atualizar" onAction={() => void refresh()} />;
   return (
     <AppScreenContainer scroll edges={['top', 'bottom', 'left', 'right']} maxWidth={820} contentStyle={styles.screen}>
-      <BackHeader title="Detalhe do alerta" />
-      <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>ALERTA · {alert.source.toUpperCase()}</AppText><AppText variant="h1">Detalhe do alerta</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Informação contextual sem recomendação clínica.</AppText></View>
+      <BackHeader title="Detalhe da notificação" />
+      <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>NOTIFICAÇÃO · {alert.source.toUpperCase()}</AppText><AppText variant="h1">Detalhe da notificação</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Aviso do aplicativo sem recomendação clínica.</AppText></View>
       <Card style={styles.hero}><View style={styles.icon}><Ionicons name="information-circle-outline" size={32} color={colors.text} /></View><View style={styles.copy}><AppText variant="h2">{alert.title}</AppText><AppText variant="caption" color={colors.textSecondary}>{alert.createdAt} · origem demonstrativa</AppText></View></Card>
       <Card style={styles.section}><AppText variant="title">O que aconteceu</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>{alert.description}</AppText></Card>
       <Card style={styles.section}><AppText variant="title">Sobre este aviso</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Mensagem neutra; regras e relevância ainda serão validadas.</AppText></Card>

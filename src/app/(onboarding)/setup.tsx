@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { BackHeader } from '@/components/navigation';
-import { AppText, Card, PrimaryButton, ScreenContainer, TextButton } from '@/components/ui';
+import { AppText, Card, PrimaryButton, ScreenContainer } from '@/components/ui';
 import { colors } from '@/constants/colors';
 import { radius } from '@/constants/radius';
 import { spacing } from '@/constants/spacing';
@@ -27,7 +27,6 @@ export default function InitialSetupScreen() {
         <View style={styles.cardCopy}><AppText variant="caption" color={colors.brand.coral}>AGORA</AppText><AppText variant="h3">Dados da mãe</AppText><AppText variant="body" color={colors.textSecondary}>Depois, dados do bebê, privacidade e dispositivo.</AppText></View>
       </Card>
       <PrimaryButton label="Continuar" onPress={() => router.push('/(onboarding)/mother' as Href)} />
-      <TextButton label="Fazer depois" onPress={() => router.replace('/home' as Href)} />
     </ScreenContainer>
   );
 }

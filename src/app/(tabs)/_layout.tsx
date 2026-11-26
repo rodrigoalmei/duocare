@@ -42,7 +42,7 @@ export default function TabsLayout() {
       }}>
       <Tabs.Screen name="home" options={{ title: 'Início', tabBarAccessibilityLabel: 'Início', tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} /> }} />
       <Tabs.Screen name="contents" options={{ title: 'Conteúdos', tabBarAccessibilityLabel: 'Conteúdos', tabBarIcon: ({ color, size }) => <Ionicons name="book-outline" size={size} color={color} /> }} />
-      <Tabs.Screen name="alerts" options={{ title: 'Alertas', tabBarAccessibilityLabel: 'Alertas', tabBarIcon: ({ color, size }) => <Ionicons name="notifications-outline" size={size} color={color} /> }} />
+      <Tabs.Screen name="alerts" options={{ title: 'Notificações', tabBarAccessibilityLabel: 'Notificações', tabBarIcon: ({ color, size }) => <Ionicons name="notifications-outline" size={size} color={color} /> }} />
       <Tabs.Screen name="profile" options={{ title: 'Perfil', tabBarAccessibilityLabel: 'Perfil', tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> }} />
       <Tabs.Screen name="baby" options={{ href: null }} />
       <Tabs.Screen name="health" options={{ href: null }} />

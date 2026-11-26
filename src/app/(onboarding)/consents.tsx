@@ -20,7 +20,7 @@ export default function ConsentsScreen() {
       <SettingsRow icon="apps-outline" title="Uso do aplicativo" description="Preferência a confirmar" active={appUse} onPress={() => setAppUse((value) => !value)} />
       <SettingsRow icon="watch-outline" title="Dados conectados" description="Preferência a confirmar" active={connectedData} onPress={() => setConnectedData((value) => !value)} />
       <SettingsRow icon="document-text-outline" title="Documentos" description="Termos e política de privacidade" onPress={() => undefined} />
-      <PrimaryButton label="Confirmar escolhas" onPress={() => router.push('/(onboarding)/connect-device' as Href)} />
+      <PrimaryButton label="Confirmar escolhas" onPress={() => router.replace('/home' as Href)} />
     </ScreenContainer>
   );
 }

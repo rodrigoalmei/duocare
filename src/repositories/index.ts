@@ -11,6 +11,7 @@ import { HttpFeedbackRepository } from './implementations/HttpFeedbackRepository
 import { HttpGrowthRepository } from './implementations/HttpGrowthRepository';
 import { HttpHealthDetailsRepository } from './implementations/HttpHealthDetailsRepository';
 import { HttpMotherRepository } from './implementations/HttpMotherRepository';
+import { HttpMaternalRecordRepository } from './implementations/HttpMaternalRecordRepository';
 import { HttpPostpartumRepository } from './implementations/HttpPostpartumRepository';
 import { HttpPreferencesRepository } from './implementations/HttpPreferencesRepository';
 import { HttpSupportRepository } from './implementations/HttpSupportRepository';
@@ -26,6 +27,7 @@ import { MockFeedbackRepository } from './implementations/MockFeedbackRepository
 import { MockGrowthRepository } from './implementations/MockGrowthRepository';
 import { MockHealthDetailsRepository } from './implementations/MockHealthDetailsRepository';
 import { MockMotherRepository } from './implementations/MockMotherRepository';
+import { MockMaternalRecordRepository } from './implementations/MockMaternalRecordRepository';
 import { MockPostpartumRepository } from './implementations/MockPostpartumRepository';
 import { MockPreferencesRepository } from './implementations/MockPreferencesRepository';
 import { MockSupportRepository } from './implementations/MockSupportRepository';
@@ -35,6 +37,7 @@ export const repositories = env.enableMocks
   ? {
       auth: new MockAuthRepository(),
       mother: new MockMotherRepository(),
+      maternalRecords: new MockMaternalRecordRepository(),
       baby: new MockBabyRepository(),
       content: new MockContentRepository(),
       alerts: new MockAlertsRepository(),
@@ -52,6 +55,7 @@ export const repositories = env.enableMocks
   : {
       auth: new HttpAuthRepository(),
       mother: new HttpMotherRepository(),
+      maternalRecords: new HttpMaternalRecordRepository(),
       baby: new HttpBabyRepository(),
       content: new HttpContentRepository(),
       alerts: new HttpAlertsRepository(),

@@ -6,17 +6,15 @@ import { spacing } from '@/constants/spacing';
 
 import { AppText } from '../ui';
 
-type HealthChartCardProps = { values: number[]; labels?: string[]; title?: string };
+type HealthChartCardProps = { values: number[]; labels?: string[]; title?: string; demonstrative?: boolean };
 
-export function HealthChartCard({ values, labels = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], title = 'Atividade' }: HealthChartCardProps) {
+export function HealthChartCard({ values, labels = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], title = 'Atividade', demonstrative = true }: HealthChartCardProps) {
   const max = Math.max(...values, 1);
   return (
-    <View style={styles.card} accessibilityLabel="Resumo semanal demonstrativo em gráfico de barras">
+    <View style={styles.card} accessibilityLabel={`${title} em gráfico de barras${demonstrative ? ', dados demonstrativos' : ''}`}>
       <View style={styles.header}>
         <AppText variant="label">{title}</AppText>
-        <AppText variant="caption" color={colors.status.error} style={styles.demo}>
-          DEMONSTRATIVO
-        </AppText>
+        {demonstrative ? <AppText variant="caption" color={colors.status.error} style={styles.demo}>DEMONSTRATIVO</AppText> : null}
       </View>
       <View style={styles.chart}>
         {values.map((value, index) => (

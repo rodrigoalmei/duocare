@@ -21,6 +21,7 @@ const items: SidebarItem[] = [
   { label: 'Bebê', route: '/baby' as Href, icon: 'happy-outline' },
   { label: 'Saúde', route: '/health' as Href, icon: 'heart-outline' },
   { label: 'Conteúdos', route: '/contents' as Href, icon: 'book-outline' },
+  { label: 'Notificações', route: '/alerts' as Href, icon: 'notifications-outline' },
   { label: 'Perfil', route: '/profile' as Href, icon: 'person-outline' },
 ];
 

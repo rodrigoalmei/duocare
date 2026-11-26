@@ -1,6 +1,7 @@
 import type { Href } from 'expo-router';
 import { useRouter } from 'expo-router';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { ContentCard, StatusCard } from '@/components/cards';
@@ -15,10 +16,13 @@ import { useData } from '@/contexts/DataContext';
 import { useResponsive } from '@/hooks/useResponsive';
 
 export default function ContentsScreen() {
+  const [category, setCategory] = useState('Todos');
   const router = useRouter();
   const { mother, contents, loading, error, refresh } = useData();
   const { isTabletLayout } = useResponsive();
   const openContent = () => router.push('/content' as Href);
+  const categories = ['Todos', 'Puerpério', 'Amamentação', 'Exercícios', 'Saúde da mãe', 'Desenvolvimento', 'Cuidados'];
+  const visibleContents = category === 'Todos' ? contents : contents.filter((item) => item.category.toLocaleUpperCase('pt-BR').includes(category.toLocaleUpperCase('pt-BR')));
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState title="Não foi possível carregar os conteúdos" description={error} hint="Tente carregar a biblioteca novamente." actionLabel="Tentar novamente" onAction={() => void refresh()} />;
@@ -35,10 +39,7 @@ export default function ContentsScreen() {
       />
 
       <View style={styles.chips}>
-        <Chip label="Todos" selected />
-        <Chip label="Gestação" />
-        <Chip label="Pós-parto" />
-        <Chip label="Bebê" />
+        {categories.map((item) => <Chip key={item} label={item} selected={category === item} onPress={() => setCategory(item)} />)}
       </View>
 
       {isTabletLayout ? (
@@ -77,9 +78,10 @@ export default function ContentsScreen() {
           tabletColumns={2}
           largeTabletColumns={2}
           gap={spacing[4]}>
-          {contents.map((item) => (
+          {visibleContents.map((item) => (
             <ContentCard key={item.id} item={item} compact onPress={openContent} />
           ))}
+          {visibleContents.length === 0 ? <AppText variant="body" color={colors.textSecondary}>Nenhum conteúdo nesta categoria.</AppText> : null}
         </ResponsiveGrid>
       </View>
 

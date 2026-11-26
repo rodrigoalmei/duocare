@@ -6,4 +6,5 @@ export class HttpExerciseRepository implements ExerciseRepository {
     // TODO(backend-contract): conectar quando o contrato de exercícios for definido.
     return contractPending('exercícios');
   }
+  async setCompleted() { return contractPending('realização de exercícios'); }
 }

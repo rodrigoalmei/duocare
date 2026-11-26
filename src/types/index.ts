@@ -74,8 +74,9 @@ export type DevelopmentItem = {
 
 export type GrowthRecord = {
   id: string;
-  label: string;
-  value: number;
+  date: string;
+  weight: number;
+  length: number;
 };
 
 export type GrowthSnapshot = {
@@ -94,9 +95,26 @@ export type BreastfeedingContent = ContentItem;
 export type ExerciseItem = {
   id: string;
   title: string;
-  status: 'todo' | 'completed';
-  statusLabel: string;
+  audience: 'mother' | 'baby';
+  completedAt?: string;
   description: string;
+};
+
+export type MaternalRecord = {
+  id: string;
+  area: 'postpartum' | 'perineal';
+  frequency?: 'daily' | 'weekly';
+  date: string;
+  bleeding?: string;
+  discomfort?: string;
+  observation: string;
+};
+
+export type SleepRecord = {
+  id: string;
+  date: string;
+  duration: string;
+  source: 'manual' | 'device';
 };
 
 export type WellbeingEntry = {

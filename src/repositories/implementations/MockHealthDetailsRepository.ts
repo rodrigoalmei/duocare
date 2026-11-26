@@ -1,5 +1,5 @@
 import type { HealthDetailsRepository } from '@/repositories/HealthDetailsRepository';
-import type { HealthHistoryEntry, HealthMetric } from '@/types';
+import type { HealthHistoryEntry, HealthMetric, SleepRecord } from '@/types';
 
 const metrics: HealthMetric[] = [
   { id: 'steps', label: 'Passos', value: '3.240*', period: 'Hoje', tone: 'mother', icon: 'arrow-up' },
@@ -17,6 +17,7 @@ const history: HealthHistoryEntry[] = [
 ];
 
 export class MockHealthDetailsRepository implements HealthDetailsRepository {
+  private sleepRecords: SleepRecord[] = [];
   async getOverview() {
     return { metrics: metrics.map((item) => ({ ...item })), weeklyActivity: [...weeklyActivity] };
   }
@@ -31,5 +32,10 @@ export class MockHealthDetailsRepository implements HealthDetailsRepository {
 
   async listHistory() {
     return history.map((item) => ({ ...item }));
+  }
+  async listSleepRecords() { return this.sleepRecords.map((item) => ({ ...item })); }
+  async saveSleepRecord(record: Omit<SleepRecord, 'id' | 'source'>) {
+    this.sleepRecords = [...this.sleepRecords.filter((item) => item.date !== record.date || item.source !== 'manual'), { ...record, id: `sleep-${Date.now()}`, source: 'manual' }];
+    return this.listSleepRecords();
   }
 }

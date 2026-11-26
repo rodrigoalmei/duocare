@@ -25,13 +25,13 @@ type ProfileOption = {
 };
 
 const options: ProfileOption[] = [
-  { icon: 'person-circle-outline', title: 'Conta', subtitle: 'Dados pessoais, segurança e preferências.', tone: 'mother', route: '/profile/edit' as Href },
-  { icon: 'happy-outline', title: 'Família', subtitle: 'Dados do bebê.', tone: 'baby', route: '/profile/baby' as Href },
+  { icon: 'person-circle-outline', title: 'Minha Conta', subtitle: 'Dados pessoais e foto.', tone: 'mother', route: '/profile/edit' as Href },
+  { icon: 'happy-outline', title: 'Meu Bebê', subtitle: 'Dados, foto e histórico do bebê.', tone: 'baby', route: '/profile/baby' as Href },
   { icon: 'watch-outline', title: 'Dispositivos', subtitle: 'Gerencie wearables e permissões.', tone: 'info', route: '/devices' as Href },
   { icon: 'shield-checkmark-outline', title: 'Privacidade e consentimento', subtitle: 'Revise permissões, compartilhamentos e documentos.', tone: 'neutral', route: '/profile/preferences' as Href },
-  { icon: 'options-outline', title: 'Preferências', subtitle: 'Notificações e experiência do aplicativo.', tone: 'neutral', route: '/profile/preferences' as Href },
+  { icon: 'options-outline', title: 'Aplicativo', subtitle: 'Notificações e experiência do aplicativo.', tone: 'neutral', route: '/profile/preferences' as Href },
   { icon: 'chatbubble-ellipses-outline', title: 'Feedback', subtitle: 'Conte como foi sua experiência.', tone: 'mother', route: '/feedback' as Href },
-  { icon: 'help-circle-outline', title: 'Ajuda e suporte', subtitle: 'Acesse dúvidas frequentes e canais de atendimento.', tone: 'baby', route: '/support' as Href },
+  { icon: 'help-circle-outline', title: 'Suporte', subtitle: 'Acesse dúvidas frequentes e canais de atendimento.', tone: 'baby', route: '/support' as Href },
   { icon: 'log-out-outline', title: 'Sessão', subtitle: 'Sair da conta com segurança.', tone: 'neutral', logout: true },
 ];
 

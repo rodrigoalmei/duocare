@@ -8,9 +8,11 @@ import { AppText, PrimaryButton, ScreenContainer, TextField } from '@/components
 import { colors } from '@/constants/colors';
 import { spacing } from '@/constants/spacing';
 import { useResponsive } from '@/hooks/useResponsive';
+import { useData } from '@/contexts/DataContext';
 
 export default function MotherSetupScreen() {
   const router = useRouter();
+  const { updateMother } = useData();
   const { isTabletLayout } = useResponsive();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -18,7 +20,7 @@ export default function MotherSetupScreen() {
   const [submitted, setSubmitted] = useState(false);
   const nameError = submitted && name.trim().length < 2 ? 'Informe como você prefere ser chamada.' : undefined;
   const emailError = submitted && !/^\S+@\S+\.\S+$/.test(email) ? 'Informe um e-mail válido.' : undefined;
-  const next = () => { setSubmitted(true); if (!nameError && /^\S+@\S+\.\S+$/.test(email) && name.trim().length >= 2) router.push('/(onboarding)/baby-setup' as Href); };
+  const next = async () => { setSubmitted(true); if (/^\S+@\S+\.\S+$/.test(email) && name.trim().length >= 2) { await updateMother({ name: name.trim(), email: email.trim(), phone: phone.trim() }); router.push('/(onboarding)/baby-setup' as Href); } };
   return (
     <ScreenContainer scroll keyboard maxWidth={820} edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.screen}>
       <BackHeader title="Seus dados" />
@@ -29,7 +31,7 @@ export default function MotherSetupScreen() {
         <View style={styles.field}><TextField label="E-mail" placeholder="seuemail@exemplo.com" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoComplete="email" /></View>
       </View>
       <TextField label="Telefone" placeholder="(00) 00000-0000" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" helperText="Campo demonstrativo; requisitos ainda serão validados." />
-      <PrimaryButton label="Salvar e continuar" onPress={next} />
+      <PrimaryButton label="Salvar e continuar" onPress={() => void next()} />
     </ScreenContainer>
   );
 }

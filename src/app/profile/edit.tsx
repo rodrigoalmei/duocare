@@ -9,6 +9,7 @@ import { colors } from '@/constants/colors';
 import { spacing } from '@/constants/spacing';
 import { useData } from '@/contexts/DataContext';
 import { useResponsive } from '@/hooks/useResponsive';
+import { pickLocalPhoto } from '@/hooks/useLocalPhotoPicker';
 import type { MotherProfile } from '@/types';
 
 export default function EditProfileScreen() {
@@ -33,6 +34,10 @@ function EditProfileForm({ mother, isTabletLayout, updateMother }: {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string>();
+  const changePhoto = async () => {
+    try { const uri = await pickLocalPhoto(); if (uri) await updateMother({ avatar: { uri } }); }
+    catch (cause) { setSaveError(cause instanceof Error ? cause.message : 'Não foi possível alterar a foto.'); }
+  };
   const nameError = submitted && name.trim().length < 2 ? 'Informe seu nome.' : undefined;
   const emailError = submitted && !/^\S+@\S+\.\S+$/.test(email) ? 'Informe um e-mail válido.' : undefined;
 
@@ -56,6 +61,7 @@ function EditProfileForm({ mother, isTabletLayout, updateMother }: {
     <AppScreenContainer scroll keyboard edges={['top', 'bottom', 'left', 'right']} maxWidth={900} contentStyle={styles.screen}>
       <BackHeader title="Editar perfil" />
       <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>PERFIL</AppText><AppText variant="h1">Editar perfil</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Atualize seus dados e revise as alterações antes de salvar.</AppText></View>
+      <PrimaryButton label="Alterar foto da mãe" onPress={() => void changePhoto()} />
       <View style={[styles.formRow, isTabletLayout && styles.formRowTablet]}><View style={styles.field}><TextField label="Nome completo" value={name} onChangeText={setName} error={nameError} /></View><View style={styles.field}><TextField label="E-mail" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" /></View></View>
       <TextField label="Telefone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
       <Card style={styles.notice}><AppText variant="label">Feedback de edição</AppText><AppText variant="body" color={colors.textSecondary}>{saveError ?? (saved ? 'Alterações salvas.' : 'Alterações ainda não salvas.')}</AppText></Card>
