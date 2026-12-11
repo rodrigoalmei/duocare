@@ -18,6 +18,4 @@ export class HttpHealthDetailsRepository implements HealthDetailsRepository {
   async listHistory() {
     return contractPending('histórico de saúde');
   }
-  async listSleepRecords() { return contractPending('registros de sono'); }
-  async saveSleepRecord() { return contractPending('registro manual de sono'); }
 }

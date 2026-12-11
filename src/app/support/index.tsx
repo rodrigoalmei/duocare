@@ -5,7 +5,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { AppScreenContainer, ResponsiveGrid } from '@/components/layout';
 import { BackHeader } from '@/components/navigation';
 import { EmptyState, ErrorState, LoadingState } from '@/components/system';
-import { AppText, Card, PrimaryButton } from '@/components/ui';
+import { AppText, Card } from '@/components/ui';
 import { colors } from '@/constants/colors';
 import { radius } from '@/constants/radius';
 import { spacing } from '@/constants/spacing';
@@ -20,9 +20,9 @@ export default function SupportScreen() {
   return (
     <AppScreenContainer scroll edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.screen}>
       <BackHeader title="Ajuda e suporte" />
-      <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>SUPORTE</AppText><AppText variant="h1">Como podemos ajudar?</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Encontre respostas rápidas ou consulte formas de contato.</AppText></View>
+      <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>SUPORTE</AppText><AppText variant="h1">Como podemos ajudar?</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Encontre respostas rápidas para as dúvidas mais comuns.</AppText></View>
       <ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={2} largeTabletColumns={3}>{faqs.map((item) => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ expanded: open === item.id }} onPress={() => setOpen((current) => current === item.id ? undefined : item.id)} style={styles.faq}><View style={styles.faqTitle}><View style={styles.icon}><Ionicons name="help-outline" size={22} color={colors.text} /></View><AppText variant="title" style={styles.faqCopy}>{item.title}</AppText><Ionicons name={open === item.id ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textSecondary} /></View>{open === item.id ? <AppText variant="body" color={colors.textSecondary}>{item.answer}</AppText> : null}</Pressable>)}</ResponsiveGrid>
-      <Card style={styles.contact}><View style={styles.contactCopy}><AppText variant="h3">Falar com a equipe</AppText><AppText variant="body" color={colors.textSecondary}>Canal, disponibilidade e expectativa de resposta ainda serão validados.</AppText></View><PrimaryButton label="Ver formas de contato" /></Card>
+      <Card style={styles.contact}><View style={styles.contactCopy}><AppText variant="h3">Falar com a equipe</AppText><AppText variant="body" color={colors.textSecondary}>Os canais de contato serão exibidos quando sua disponibilidade for confirmada.</AppText></View></Card>
     </AppScreenContainer>
   );
 }

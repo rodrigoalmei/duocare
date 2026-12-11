@@ -17,27 +17,26 @@ export function WearableCard({
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Dispositivo conectado: ${device.name}`}
-      onPress={onPress}
-      style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}>
+  const content = <>
       <View style={styles.iconCircle}>
         <Ionicons name="watch-outline" size={22} color={colors.text} />
       </View>
       <View style={styles.copy}>
         <AppText variant="caption" color={colors.status.info} style={styles.kicker}>
-          DISPOSITIVO CONECTADO
+          {device.demonstrative ? 'DISPOSITIVO DEMONSTRATIVO' : 'DISPOSITIVO CONECTADO'}
         </AppText>
         <AppText variant="title">{device.name}</AppText>
         <AppText variant="caption" color={colors.textSecondary}>
           {device.lastSync}
         </AppText>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-    </Pressable>
-  );
+      {onPress ? <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} /> : null}
+    </>;
+
+  const accessibilityLabel = `${device.demonstrative ? 'Dispositivo demonstrativo' : 'Dispositivo conectado'}: ${device.name}`;
+  if (!onPress) return <View accessibilityLabel={accessibilityLabel} style={[styles.card, style]}>{content}</View>;
+
+  return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}>{content}</Pressable>;
 }
 
 const styles = StyleSheet.create({

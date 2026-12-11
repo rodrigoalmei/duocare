@@ -12,13 +12,14 @@ import { spacing } from '@/constants/spacing';
 import { useData } from '@/contexts/DataContext';
 import { useBabyDevelopment, useGrowth } from '@/hooks/useBabyDevelopment';
 import { repositories } from '@/repositories';
+import { formatLocalIsoDate, isValidIsoDate } from '@/utils/dates';
 
 export default function GrowthScreen() {
   const router = useRouter();
   const { updateBaby } = useData();
   const growth = useGrowth();
   const development = useBabyDevelopment();
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => formatLocalIsoDate(new Date()));
   const [weight, setWeight] = useState('');
   const [length, setLength] = useState('');
   const [message, setMessage] = useState('');
@@ -32,7 +33,7 @@ export default function GrowthScreen() {
   const save = async () => {
     const parsedWeight = Number(weight.replace(',', '.'));
     const parsedLength = Number(length.replace(',', '.'));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || parsedWeight <= 0 || parsedLength <= 0) { setMessage('Informe data, peso e comprimento válidos.'); return; }
+    if (!isValidIsoDate(date) || !Number.isFinite(parsedWeight) || !Number.isFinite(parsedLength) || parsedWeight <= 0 || parsedLength <= 0) { setMessage('Informe data, peso e comprimento válidos.'); return; }
     setSaving(true);
     try {
       const next = await repositories.growth.addRecord({ date, weight: parsedWeight, length: parsedLength });
@@ -45,7 +46,8 @@ export default function GrowthScreen() {
   const requestSave = () => {
     const parsedWeight = Number(weight.replace(',', '.'));
     const parsedLength = Number(length.replace(',', '.'));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || parsedWeight <= 0 || parsedLength <= 0) { setMessage('Informe data, peso e comprimento válidos.'); return; }
+    if (!isValidIsoDate(date) || !Number.isFinite(parsedWeight) || !Number.isFinite(parsedLength) || parsedWeight <= 0 || parsedLength <= 0) { setMessage('Informe data, peso e comprimento válidos.'); return; }
+    setMessage('');
     setConfirm(true);
   };
   if (growth.loading || development.loading) return <LoadingState />;
@@ -54,7 +56,7 @@ export default function GrowthScreen() {
     <BackHeader title="Crescimento e Desenvolvimento" />
     <View style={styles.section}><AppText variant="h1">Crescimento e Desenvolvimento</AppText><AppText variant="body" color={colors.textSecondary}>Registros do bebê sem interpretação clínica.</AppText></View>
     <Card style={styles.section}><AppText variant="label">Sobre o ritmo do bebê</AppText><AppText variant="body" color={colors.textSecondary}>Cada bebê se desenvolve no seu próprio ritmo. Os marcos abaixo representam períodos de referência para acompanhar o desenvolvimento.</AppText></Card>
-    <View style={styles.section}><AppText variant="h3">Peso e comprimento</AppText><Card style={styles.section}><TextField label="Data" value={date} onChangeText={setDate} placeholder="AAAA-MM-DD" /><TextField label="Peso (kg)" value={weight} onChangeText={setWeight} keyboardType="decimal-pad" /><TextField label="Comprimento (cm)" value={length} onChangeText={setLength} keyboardType="decimal-pad" /><PrimaryButton label="Adicionar registro" loading={saving} onPress={requestSave} />{confirm ? <Card style={styles.section}><AppText variant="body">Deseja realmente atualizar essas informações?</AppText><View style={styles.chips}><Chip label="Cancelar" onPress={() => setConfirm(false)} /><Chip label="Confirmar" onPress={() => void save()} /></View></Card> : null}{message ? <AppText variant="caption">{message}</AppText> : null}</Card></View>
+    <View style={styles.section}><AppText variant="h3">Peso e comprimento</AppText><Card style={styles.section}><TextField label="Data" value={date} onChangeText={(value) => { setDate(value); setMessage(''); setConfirm(false); }} placeholder="AAAA-MM-DD" /><TextField label="Peso (kg)" value={weight} onChangeText={(value) => { setWeight(value); setMessage(''); setConfirm(false); }} keyboardType="decimal-pad" /><TextField label="Comprimento (cm)" value={length} onChangeText={(value) => { setLength(value); setMessage(''); setConfirm(false); }} keyboardType="decimal-pad" /><PrimaryButton label="Adicionar registro" loading={saving} onPress={requestSave} />{confirm ? <Card style={styles.section}><AppText variant="body">Deseja realmente atualizar essas informações?</AppText><View style={styles.chips}><Chip label="Cancelar" onPress={() => setConfirm(false)} /><Chip label="Confirmar" onPress={() => void save()} /></View></Card> : null}{message ? <AppText variant="caption">{message}</AppText> : null}</Card></View>
     {records.length ? <><HealthChartCard title="Peso (kg)" demonstrative={false} values={records.map((item) => item.weight)} labels={records.map((item) => item.date.slice(5))} /><HealthChartCard title="Comprimento (cm)" demonstrative={false} values={records.map((item) => item.length)} labels={records.map((item) => item.date.slice(5))} /></> : <Card><AppText variant="body" color={colors.textSecondary}>Nenhuma medida registrada ainda.</AppText></Card>}
     <View style={styles.section}><AppText variant="h3">Histórico de medidas</AppText>{records.map((item) => <Card key={item.id}><AppText variant="body">{item.date} · {item.weight} kg · {item.length} cm</AppText></Card>)}</View>
     <View style={styles.section}><AppText variant="h3">Marcos do desenvolvimento</AppText><View style={styles.chips}>{['0–3 meses', '4–6 meses', '7–9 meses', '10–12 meses'].map((label) => <Chip key={label} label={label} selected={period === label} onPress={() => setPeriod(label)} />)}</View><ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={2} largeTabletColumns={2}>{selectedMilestones.map((item) => <Card key={item.id} style={styles.section}><AppText variant="title">{item.title}</AppText><AppText variant="body" color={colors.textSecondary}>{item.description}</AppText></Card>)}</ResponsiveGrid></View>

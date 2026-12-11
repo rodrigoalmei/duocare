@@ -9,6 +9,7 @@ import { colors } from '@/constants/colors';
 import { spacing } from '@/constants/spacing';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useData } from '@/contexts/DataContext';
+import { isValidBirthDate } from '@/utils/dates';
 
 export default function BabySetupScreen() {
   const router = useRouter();
@@ -18,8 +19,8 @@ export default function BabySetupScreen() {
   const [birthDate, setBirthDate] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const nameError = submitted && name.trim().length < 2 ? 'Informe o nome do bebê.' : undefined;
-  const birthError = submitted && birthDate.length < 8 ? 'Use o formato DD/MM/AAAA.' : undefined;
-  const next = async () => { setSubmitted(true); if (name.trim().length >= 2 && birthDate.length >= 8) { await updateBaby({ name: name.trim(), birthDate: birthDate.trim() }); router.push('/(onboarding)/consents' as Href); } };
+  const birthError = submitted && !isValidBirthDate(birthDate) ? 'Informe uma data válida em DD/MM/AAAA.' : undefined;
+  const next = async () => { setSubmitted(true); if (name.trim().length >= 2 && isValidBirthDate(birthDate)) { await updateBaby({ name: name.trim(), birthDate: birthDate.trim() }); router.push('/(onboarding)/consents' as Href); } };
   return (
     <ScreenContainer scroll keyboard maxWidth={820} edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.screen}>
       <BackHeader title="Dados do bebê" />

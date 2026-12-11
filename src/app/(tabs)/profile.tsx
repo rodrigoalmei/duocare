@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { Href } from 'expo-router';
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { ResponsiveGrid, ScreenContainer } from '@/components/layout';
@@ -48,10 +48,20 @@ export default function ProfileScreen() {
   const { mother, loading, error, refresh } = useData();
   const { isTabletLayout } = useResponsive();
 
-  const onOptionPress = async (option: ProfileOption) => {
+  const onOptionPress = (option: ProfileOption) => {
     if (option.logout) {
-      await signOut();
-      router.replace('/(auth)/login' as Href);
+      Alert.alert('Sair da conta?', 'Você precisará entrar novamente para acessar o aplicativo.', [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Sair',
+          style: 'destructive',
+          onPress: () => {
+            void signOut()
+              .then(() => router.replace('/(auth)/login' as Href))
+              .catch(() => Alert.alert('Não foi possível sair', 'Tente novamente.'));
+          },
+        },
+      ]);
       return;
     }
     if (option.route) router.push(option.route);
@@ -66,7 +76,7 @@ export default function ProfileScreen() {
       key={option.title}
       accessibilityRole="button"
       accessibilityLabel={option.title}
-      onPress={() => void onOptionPress(option)}
+      onPress={() => onOptionPress(option)}
       style={({ pressed }) => [
         styles.optionCard,
         compact && styles.optionCardCompact,

@@ -20,9 +20,9 @@ export default function DeviceConnectedScreen() {
   return (
     <ScreenContainer scroll maxWidth={760} edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.screen}>
       <BackHeader title="Dispositivo conectado" />
-      <View style={styles.heading}><AppText variant="caption" color={colors.status.success}>DISPOSITIVO</AppText><AppText variant="h1">Conexão ativa</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Consulte o status e a sincronização sem interpretação clínica.</AppText></View>
+      <View style={styles.heading}><AppText variant="caption" color={colors.status.success}>DISPOSITIVO DEMONSTRATIVO</AppText><AppText variant="h1">Exemplo de conexão</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Esta visualização não representa uma conexão ou sincronização real.</AppText></View>
       <WearableCard device={data.connected} />
-      <Card style={styles.card}><AppText variant="title">Informações sincronizadas</AppText><AppText variant="body" color={colors.textSecondary}>{data.connected.dataSources?.join(' e ') || 'Fontes demonstrativas'} — exemplos de estrutura.</AppText><AppText variant="caption" color={colors.status.info}>Sincronizar agora · Desconectar</AppText></Card>
+      <Card style={styles.card}><AppText variant="title">Dados demonstrativos</AppText><AppText variant="body" color={colors.textSecondary}>{data.connected.dataSources?.join(' e ') || 'Fontes demonstrativas'} — exemplos de estrutura.</AppText></Card>
       <PrimaryButton label="Concluir configuração" onPress={() => router.replace('/home' as Href)} />
       <TextButton label="Voltar" onPress={() => router.back()} />
     </ScreenContainer>

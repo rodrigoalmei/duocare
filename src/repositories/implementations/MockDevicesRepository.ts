@@ -3,10 +3,11 @@ import type { ConnectedDevice, DeviceOption } from '@/types';
 
 const connectedDevice: ConnectedDevice = {
   id: 'wearable-demo-01',
-  name: 'Relógio conectado',
+  name: 'Relógio demonstrativo',
   status: 'connected',
-  lastSync: 'Última sincronização · demonstrativa',
+  lastSync: 'Sem sincronização real · dados demonstrativos',
   dataSources: ['Sono', 'Passos'],
+  demonstrative: true,
 };
 
 const options: DeviceOption[] = [

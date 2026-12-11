@@ -1,5 +1,6 @@
 import type { Href } from 'expo-router';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ContentCard } from '@/components/cards';
@@ -13,6 +14,7 @@ import { useBreastfeedingContent } from '@/hooks/useContentDomains';
 
 export default function BreastfeedingScreen() {
   const router = useRouter();
+  const [section, setSection] = useState<'highlights' | 'questions'>('highlights');
   const { data, loading, error, refresh } = useBreastfeedingContent();
 
   if (loading) return <LoadingState />;
@@ -22,10 +24,9 @@ export default function BreastfeedingScreen() {
     <AppScreenContainer scroll edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.screen}>
       <BackHeader title="Amamentação" />
       <View style={styles.heading}><AppText variant="caption" color={colors.brand.coral}>CONTEÚDOS</AppText><AppText variant="h1">Amamentação</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Conteúdos organizados para consulta, sujeitos à validação clínica.</AppText></View>
-      <View style={styles.chips}><Chip label="Destaques" selected /><Chip label="Dúvidas" /></View>
+      <View style={styles.chips}><Chip label="Destaques" selected={section === 'highlights'} onPress={() => setSection('highlights')} /><Chip label="Dúvidas" selected={section === 'questions'} onPress={() => setSection('questions')} /></View>
       <ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={2} largeTabletColumns={2}>
-        <ContentCard item={data} onPress={() => router.push('/content' as Href)} />
-        <Card style={styles.faq}><AppText variant="h3">Dúvidas frequentes</AppText><AppText variant="body" color={colors.textSecondary}>Tópicos estruturais sem orientação clínica final.</AppText></Card>
+        {section === 'highlights' ? <ContentCard item={data} onPress={() => router.push('/content' as Href)} /> : <Card style={styles.faq}><AppText variant="h3">Dúvidas frequentes</AppText><AppText variant="body" color={colors.textSecondary}>Tópicos estruturais sem orientação clínica final.</AppText></Card>}
       </ResponsiveGrid>
       <Card style={styles.support}><View style={styles.supportCopy}><AppText variant="title">Precisa conversar?</AppText><AppText variant="body" color={colors.textSecondary}>Canal com a equipe · disponibilidade a validar.</AppText></View><PrimaryButton label="Ver ajuda e suporte" onPress={() => router.push('/support' as Href)} /></Card>
     </AppScreenContainer>

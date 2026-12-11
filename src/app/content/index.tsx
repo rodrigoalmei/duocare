@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { AppScreenContainer } from '@/components/layout';
 import { BackHeader } from '@/components/navigation';
 import { EmptyState, ErrorState, LoadingState } from '@/components/system';
-import { AppText, PrimaryButton } from '@/components/ui';
+import { AppText } from '@/components/ui';
 import { colors } from '@/constants/colors';
 import { radius } from '@/constants/radius';
 import { spacing } from '@/constants/spacing';
@@ -29,7 +29,6 @@ export default function ContentDetailScreen() {
       <View style={styles.block}><AppText variant="title">Introdução</AppText>{item.body?.map((paragraph) => <AppText key={paragraph} variant="bodyLarge" color={colors.textSecondary}>{paragraph}</AppText>)}</View>
       <View style={styles.video}><AppText variant="caption" color={colors.textSecondary}>VÍDEO / PLACEHOLDER</AppText><AppText variant="body" color={colors.textSecondary}>Duração a definir</AppText></View>
       <View style={styles.block}><AppText variant="title">Conteúdos relacionados</AppText><AppText variant="body" color={colors.textSecondary}>Artigo relacionado 01 · aguardando validação.</AppText></View>
-      <PrimaryButton label="Salvar conteúdo" />
     </AppScreenContainer>
   );
 }

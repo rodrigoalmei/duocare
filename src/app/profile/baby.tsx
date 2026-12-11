@@ -15,6 +15,7 @@ import { useResponsive } from '@/hooks/useResponsive';
 import { pickLocalPhoto } from '@/hooks/useLocalPhotoPicker';
 import { useGrowth } from '@/hooks/useBabyDevelopment';
 import type { BabyProfile } from '@/types';
+import { isValidBirthDate } from '@/utils/dates';
 
 export default function EditBabyScreen() {
   const router = useRouter();
@@ -51,7 +52,7 @@ function EditBabyForm({ baby, isTabletLayout, updateBaby, records, onOpenHistory
     setSubmitted(true);
     setSaved(false);
     setSaveError(undefined);
-    if (name.trim().length < 2 || date.length < 8) return;
+    if (name.trim().length < 2 || !isValidBirthDate(date)) return;
     setSaving(true);
     try {
       await updateBaby({ name: name.trim(), birthDate: date.trim() });
@@ -70,7 +71,7 @@ function EditBabyForm({ baby, isTabletLayout, updateBaby, records, onOpenHistory
       <BabySummaryCard baby={baby} />
       <Card style={styles.notice}><AppText variant="label">{baby.name}</AppText><AppText variant="body">Nascimento: {baby.birthDate ?? 'Não informado'}</AppText><AppText variant="body">{baby.weightLabel} · {baby.lengthLabel}</AppText><AppText variant="caption">{records.length} registros de medidas</AppText></Card>
       <PrimaryButton label="Alterar foto do bebê" onPress={() => void changePhoto()} />
-      <View style={[styles.formRow, isTabletLayout && styles.formRowTablet]}><View style={styles.field}><TextField label="Nome" value={name} onChangeText={setName} error={submitted && name.trim().length < 2 ? 'Informe o nome do bebê.' : undefined} /></View><View style={styles.field}><TextField label="Data de nascimento" placeholder="DD/MM/AAAA" value={date} onChangeText={setDate} error={submitted && date.length < 8 ? 'Use o formato DD/MM/AAAA.' : undefined} keyboardType="numbers-and-punctuation" /></View></View>
+      <View style={[styles.formRow, isTabletLayout && styles.formRowTablet]}><View style={styles.field}><TextField label="Nome" value={name} onChangeText={setName} error={submitted && name.trim().length < 2 ? 'Informe o nome do bebê.' : undefined} /></View><View style={styles.field}><TextField label="Data de nascimento" placeholder="DD/MM/AAAA" value={date} onChangeText={setDate} error={submitted && !isValidBirthDate(date) ? 'Informe uma data válida em DD/MM/AAAA.' : undefined} keyboardType="numbers-and-punctuation" /></View></View>
       <TextField label="Informações adicionais" placeholder="Campos sujeitos à validação" helperText="Nenhuma classificação clínica será gerada." multiline />
       <Card style={styles.notice}><AppText variant="label">Feedback de edição</AppText><AppText variant="body" color={colors.textSecondary}>{saveError ?? (saved ? 'Alterações salvas.' : 'Alterações ainda não salvas.')}</AppText></Card>
       <PrimaryButton label="Editar dados do bebê · Salvar alterações" loading={saving} onPress={() => setConfirm(true)} />

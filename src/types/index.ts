@@ -110,13 +110,6 @@ export type MaternalRecord = {
   observation: string;
 };
 
-export type SleepRecord = {
-  id: string;
-  date: string;
-  duration: string;
-  source: 'manual' | 'device';
-};
-
 export type WellbeingEntry = {
   id: string;
   rating: number;
@@ -145,6 +138,7 @@ export type ConnectedDevice = {
   status: 'connected' | 'syncing' | 'disconnected';
   lastSync: string;
   dataSources?: string[];
+  demonstrative?: boolean;
 };
 
 export type WearableDevice = ConnectedDevice;
@@ -160,6 +154,7 @@ export type SleepDetail = {
   value: string;
   description: string;
   chartValues: number[];
+  source: 'demonstrative' | 'wearable';
 };
 
 export type StepsDetail = {

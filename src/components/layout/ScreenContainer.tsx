@@ -1,4 +1,5 @@
 import type { PropsWithChildren, ReactNode } from 'react';
+import { useSegments } from 'expo-router';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,9 +10,12 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
 import { colors } from '@/constants/colors';
+import { layout } from '@/constants/layout';
+import { spacing } from '@/constants/spacing';
+import { useResponsive } from '@/hooks/useResponsive';
 
 import { ResponsiveContainer } from './ResponsiveContainer';
 
@@ -39,11 +43,17 @@ export function ScreenContainer({
   footer,
   keyboardShouldPersistTaps = 'handled',
 }: ScreenContainerProps) {
+  const segments = useSegments();
+  const insets = useSafeAreaInsets();
+  const { isTabletLayout } = useResponsive();
+  const tabBarSpace = segments[0] === '(tabs)' && !isTabletLayout
+    ? layout.bottomTabHeight + insets.bottom
+    : 0;
   const content = (
     <ResponsiveContainer
       centered={centered}
       maxWidth={maxWidth}
-      style={[styles.content, scroll && styles.scrollContent, contentStyle]}>
+      style={[styles.content, scroll && { paddingBottom: tabBarSpace + spacing[6] }, contentStyle]}>
       {children}
     </ResponsiveContainer>
   );
@@ -79,5 +89,4 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { flex: 1 },
   scrollViewport: { flexGrow: 1 },
-  scrollContent: { paddingBottom: 112 },
 });

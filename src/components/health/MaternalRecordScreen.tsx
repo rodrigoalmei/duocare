@@ -9,13 +9,14 @@ import { spacing } from '@/constants/spacing';
 import { useMaternalRecords } from '@/hooks/useMaternalRecords';
 import { repositories } from '@/repositories';
 import type { MaternalRecord } from '@/types';
+import { formatLocalIsoDate, isValidIsoDate } from '@/utils/dates';
 
 export function MaternalRecordScreen({ area }: { area: MaternalRecord['area'] }) {
   const isPostpartum = area === 'postpartum';
   const title = isPostpartum ? 'Acompanhamento pós-parto' : 'Saúde Perineal';
   const { data, loading, error, refresh, setData } = useMaternalRecords(area);
   const [frequency, setFrequency] = useState<'daily' | 'weekly'>('daily');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => formatLocalIsoDate(new Date()));
   const [bleeding, setBleeding] = useState('');
   const [discomfort, setDiscomfort] = useState('');
   const [observation, setObservation] = useState('');
@@ -23,7 +24,7 @@ export function MaternalRecordScreen({ area }: { area: MaternalRecord['area'] })
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (!bleeding.trim() && !discomfort.trim() && !observation.trim())) {
+    if (!isValidIsoDate(date) || (!bleeding.trim() && !discomfort.trim() && !observation.trim())) {
       setMessage('Informe uma data válida e pelo menos um campo.'); return;
     }
     setSaving(true);

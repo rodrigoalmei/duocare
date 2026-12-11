@@ -23,8 +23,6 @@ type BabyFeature = {
 };
 
 const features: BabyFeature[] = [
-  { title: 'Alimentação', icon: 'restaurant-outline', tone: 'baby' },
-  { title: 'Sono', icon: 'moon-outline', tone: 'info' },
   { title: 'Crescimento e Desenvolvimento', icon: 'trending-up-outline', tone: 'baby', route: '/growth' as Href },
   { title: 'Vacinas', icon: 'medical-outline', tone: 'neutral' },
 ];

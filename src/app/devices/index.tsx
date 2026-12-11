@@ -7,7 +7,7 @@ import { AppScreenContainer, ResponsiveGrid } from '@/components/layout';
 import { BackHeader } from '@/components/navigation';
 import { SettingsRow } from '@/components/settings';
 import { EmptyState, ErrorState, LoadingState } from '@/components/system';
-import { AppText, PrimaryButton } from '@/components/ui';
+import { AppText } from '@/components/ui';
 import { colors } from '@/constants/colors';
 import { spacing } from '@/constants/spacing';
 import { useDevices } from '@/hooks/useDevices';
@@ -25,7 +25,7 @@ export default function DevicesScreen() {
       <View style={styles.heading}><AppText variant="caption" color={colors.status.info}>CONFIGURAÇÕES</AppText><AppText variant="h1">Dispositivos conectados</AppText><AppText variant="bodyLarge" color={colors.textSecondary}>Gerencie conexões e consulte o estado de sincronização.</AppText></View>
       {data.connected ? <WearableCard device={data.connected} /> : null}
       <ResponsiveGrid smallPhoneColumns={1} phoneColumns={1} tabletColumns={2} largeTabletColumns={3}>{data.options.filter((item) => item.canConnect).slice(0, 2).map((item) => <SettingsRow key={item.id} icon="add-circle-outline" title={item.name} description={item.status} onPress={() => router.push('/(onboarding)/connect-device' as Href)} />)}</ResponsiveGrid>
-      <PrimaryButton label="Sincronizar agora" />
+      <AppText variant="caption" color={colors.textSecondary}>A sincronização estará disponível quando as integrações com dispositivos forem implementadas.</AppText>
     </AppScreenContainer>
   );
 }

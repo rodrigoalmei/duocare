@@ -3,6 +3,7 @@ import type { Href } from 'expo-router';
 import { usePathname, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { colors } from '@/constants/colors';
@@ -28,9 +29,10 @@ const items: SidebarItem[] = [
 export function TabletSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles.shell}>
+    <View style={[styles.shell, { paddingTop: insets.top + spacing[6], paddingBottom: insets.bottom + spacing[6] }]}>
       <View style={styles.rail} accessibilityRole="tablist">
         <View style={styles.brand} accessibilityLabel="DUOCARE">
           <AppText variant="h2" color={colors.surface}>D</AppText>
@@ -44,7 +46,7 @@ export function TabletSidebar() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected }}
                 accessibilityLabel={item.label}
-                onPress={() => router.push(item.route)}
+                onPress={() => { if (pathname !== item.route) router.navigate(item.route); }}
                 style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
                 <View style={[styles.icon, selected && styles.iconSelected]}>
                   <Ionicons name={item.icon} size={22} color={selected ? colors.surface : colors.neutral[300]} />
@@ -69,7 +71,6 @@ const styles = StyleSheet.create({
     width: layout.tabletSidebarWidth,
     height: '100%',
     paddingHorizontal: spacing[3],
-    paddingVertical: spacing[6],
     backgroundColor: colors.background,
   },
   rail: {
